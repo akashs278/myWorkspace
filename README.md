@@ -34,7 +34,6 @@ A clean, fast, and customizable Chrome Manifest V3 New Tab extension designed wi
 
 ```text
 my_workspace/
-├── My WorkSpace.pdf              # UI/UX reference design
 ├── README.md
 └── my-workspace/                 # Chrome extension root
     ├── manifest.json             # Manifest V3 configuration
