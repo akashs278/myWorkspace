@@ -4,7 +4,7 @@
 
 A clean, fast, and customizable Chrome Manifest V3 New Tab extension designed with a minimalist monochrome UI.
 
-**Source Code:** [github.com/akashs278/my_workspace](https://github.com/akashs278/my_workspace)
+**Source Code:** [github.com/akashs278/my_workspace](https://github.com/akashs278/my_workspace/releases/tag/V1.0.0)
 
 ---
 
@@ -54,7 +54,7 @@ my_workspace/
 
 ## Installation (Chrome / Chromium)
 
-1. Clone the repository (or download the source from [GitHub](https://github.com/akashs278/my_workspace)):
+1. Clone the repository (or download the source from [GitHub](https://github.com/akashs278/my_workspace/releases/tag/V1.0.0)):
    ```bash
    git clone https://github.com/akashs278/my_workspace.git
    ```
