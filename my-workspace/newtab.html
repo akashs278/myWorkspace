@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My WorkSpace</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon32.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img
+          class="brand-icon"
+          src="assets/icons/icon.svg"
+          alt=""
+          width="28"
+          height="28"
+        />
+        <strong>My WorkSpace</strong>
+      </div>
+      <nav>
+        <button id="theme" title="Toggle theme" aria-label="Toggle theme"></button
+        ><button id="apps" title="Google apps" aria-label="Google apps"></button
+        ><button id="settings" title="Settings" aria-label="Settings"></button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="clock"><span id="date"></span><span id="time"></span></div>
+      <div class="search-wrap">
+        <form id="search-form" class="search" action="https://www.google.com/search">
+          <button
+            type="button"
+            id="menu-btn"
+            title="Select search engine"
+            aria-label="Select search engine"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="engine-menu"
+          ></button
+          ><input
+            id="search-input"
+            name="q"
+            placeholder="Search Google or type /"
+            aria-label="Search Google"
+            aria-keyshortcuts="/"
+            autocomplete="off"
+            required
+          /><button
+            type="button"
+            id="search-clear"
+            title="Clear search"
+            aria-label="Clear search"
+            hidden
+          ></button
+          ><button type="submit" title="Search" aria-label="Search"></button>
+        </form>
+        <div
+          id="engine-menu"
+          class="engine-menu"
+          role="menu"
+          aria-label="Search engines"
+          hidden
+        ></div>
+      </div>
+      <div id="sections"></div>
+    </main>
+
+    <footer>Your Browser. Your WorkSpace</footer>
+
+    <dialog id="manager">
+      <div class="heading">
+        <h2 id="section-name"></h2>
+        <button id="add" title="Add shortcut" aria-label="Add shortcut"></button>
+      </div>
+      <div id="items"></div>
+    </dialog>
+
+    <dialog id="editor">
+      <form id="edit-form">
+        <label
+          >ItemName<input
+            id="item-name"
+            required
+            maxlength="80"
+            placeholder="e.g. GitHub"
+        /></label>
+        <label
+          >ItemLink<input
+            id="item-url"
+            required
+            placeholder="https://example.com"
+        /></label>
+        <p id="error" role="alert"></p>
+        <div class="actions">
+          <button type="button" data-close="editor">Cancel</button>
+          <button type="submit" class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="section-editor">
+      <form id="section-form">
+        <label
+          >SectionName<input
+            id="section-title-input"
+            required
+            maxlength="60"
+            placeholder="e.g. Tools"
+        /></label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="section-wide-input" />
+          <span>Full-width row layout</span>
+        </label>
+        <p id="section-error" role="alert"></p>
+        <div class="actions">
+          <button type="button" data-close="section-editor">Cancel</button>
+          <button type="submit" class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="bookmarks-panel">
+      <div class="heading">
+        <h2>Bookmarks</h2>
+        <button data-close="bookmarks-panel" aria-label="Close"></button>
+      </div>
+      <input
+        id="bookmark-filter"
+        type="search"
+        placeholder="Filter bookmarks..."
+        aria-label="Filter bookmarks"
+      />
+      <div id="bookmark-list"></div>
+    </dialog>
+
+    <dialog id="app-panel">
+      <div class="heading">
+        <h2>Google Apps</h2>
+        <div class="heading-actions">
+          <button id="edit-apps" title="Edit Google Apps" aria-label="Edit Google Apps"></button
+          ><button id="add-app" title="Add Google App" aria-label="Add Google App"></button>
+        </div>
+      </div>
+      <div class="tiles" id="app-list"></div>
+    </dialog>
+
+    <dialog id="settings-panel">
+      <div class="heading">
+        <h2>Settings</h2>
+        <button data-close="settings-panel" aria-label="Close"></button>
+      </div>
+      <div class="settings-layout">
+        <aside>
+          <button id="appearance" type="button">Appearance</button>
+          <button id="sections-tab" type="button">Sections</button>
+          <button id="backup" type="button">Backup &amp; Restore</button>
+        </aside>
+        <div class="settings-body">
+          <section id="appearance-content">
+            <label
+              >Theme<select id="theme-select">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select></label
+            >
+          </section>
+          <section id="sections-content" hidden>
+            <div id="section-items"></div>
+            <div class="section-footer-actions">
+              <button id="add-section" type="button">Add section</button>
+            </div>
+          </section>
+          <section id="backup-content" hidden>
+            <div class="backup-actions">
+              <button id="export" type="button">Export backup</button>
+              <label class="file-label"
+                >Restore backup<input
+                  type="file"
+                  id="import"
+                  accept=".json,application/json"
+              /></label>
+              <button id="reset-defaults" type="button">Reset to defaults</button>
+            </div>
+            <p id="status" role="status"></p>
+          </section>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
